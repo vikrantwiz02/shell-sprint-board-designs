@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Shell Sprint Board Designs</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+JP:wght@400;500;700&family=Overpass:wght@600;800&display=swap">
+<style>
+:root { --bg: #f4f2ec; --surface: #ffffff; --ink: #1a1d24; --muted: #5a606c; --rule: #dedad0; --band: #14161c; --band-ink: #f3f4f6; --band-muted: #b9bdc8; --accent: #ffd23f; --accent-ink: #14161c; --link: #1f4fbf; --chip: #eceae3; --shadow: 0 1px 2px rgba(20,22,28,.06), 0 8px 24px rgba(20,22,28,.06); color-scheme: light; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg: #101217; --surface: #181b22; --ink: #eceef2; --muted: #a3a8b4; --rule: #2a2e38; --band: #0a0b0f; --band-ink: #f3f4f6; --band-muted: #a9aebb; --accent: #ffd23f; --accent-ink: #14161c; --link: #8fb1ff; --chip: #232731; --shadow: none; color-scheme: dark; } }
+:root[data-theme="dark"] { --bg: #101217; --surface: #181b22; --ink: #eceef2; --muted: #a3a8b4; --rule: #2a2e38; --band: #0a0b0f; --band-ink: #f3f4f6; --band-muted: #a9aebb; --accent: #ffd23f; --accent-ink: #14161c; --link: #8fb1ff; --chip: #232731; --shadow: none; color-scheme: dark; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 400 15px/1.65 "IBM Plex Sans JP", system-ui, -apple-system, "Hiragino Sans", sans-serif; word-break: auto-phrase; }
+.wrap { max-width: 1180px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+a { color: var(--link); }
+a:focus-visible, button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+header.band { background: var(--band); color: var(--band-ink); padding-block: 36px 40px; }
+.top { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; }
+.brand { display: flex; align-items: center; gap: 12px; }
+.mark { width: 44px; height: 44px; border-radius: 12px; background: var(--accent); color: var(--accent-ink); display: grid; place-items: center; font: 800 18px/1 Overpass, sans-serif; }
+.eyebrow { font: 600 12px/1 Overpass, sans-serif; letter-spacing: .12em; color: var(--accent); text-transform: uppercase; }
+h1 { margin: 6px 0 0; font: 800 clamp(26px, 4vw, 38px)/1.15 Overpass, "IBM Plex Sans JP", sans-serif; text-wrap: balance; }
+.lede { max-width: 62ch; color: var(--band-muted); margin: 18px 0 0; font-size: 16px; }
+.lang { display: inline-flex; border: 1px solid #3a3f4c; border-radius: 999px; padding: 3px; }
+.lang button { font: 700 13px/1 inherit; font-family: inherit; border: 0; background: transparent; color: var(--band-muted); padding: 8px 14px; border-radius: 999px; cursor: pointer; }
+.lang button[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); }
+.facts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
+.facts span { background: #232733; color: var(--band-ink); border-radius: 999px; padding: 5px 12px; font-size: 13px; }
+main { padding-block: 32px 48px; }
+h2 { font: 800 22px/1.3 Overpass, "IBM Plex Sans JP", sans-serif; margin: 40px 0 6px; }
+.sub { color: var(--muted); margin: 0 0 18px; }
+.pick { display: grid; grid-template-columns: 1.4fr 1fr; gap: 24px; background: var(--surface); border: 2px solid var(--accent); border-radius: 18px; padding: 20px; box-shadow: var(--shadow); }
+.pick img { width: 100%; height: auto; border-radius: 10px; border: 1px solid var(--rule); display: block; }
+.badge { display: inline-block; background: var(--accent); color: var(--accent-ink); font-weight: 700; font-size: 13px; border-radius: 999px; padding: 3px 10px; }
+.pick h3 { font: 800 24px/1.25 Overpass, "IBM Plex Sans JP", sans-serif; margin: 10px 0 8px; }
+.pick ul { margin: 8px 0 16px; padding-left: 1.2em; }
+.pick li { margin: 4px 0; }
+.btns { display: flex; flex-wrap: wrap; gap: 8px; }
+.btn { display: inline-flex; align-items: center; gap: 6px; text-decoration: none; font-weight: 700; font-size: 14px; border-radius: 10px; padding: 9px 14px; border: 1px solid var(--rule); color: var(--ink); background: var(--surface); }
+.btn.primary { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.btn:hover { border-color: var(--ink); }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 20px; }
+.card { background: var(--surface); border: 1px solid var(--rule); border-radius: 16px; overflow: hidden; display: flex; flex-direction: column; box-shadow: var(--shadow); min-width: 0; }
+.shots { display: grid; grid-template-columns: 1fr 74px; gap: 8px; padding: 12px 12px 0; }
+.shots img { width: 100%; height: auto; display: block; border-radius: 8px; border: 1px solid var(--rule); }
+.shots img.ph { aspect-ratio: 400 / 900; object-fit: cover; object-position: top; height: 100%; max-height: 166px; }
+.card .body { padding: 14px 16px 16px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+.card h3 { margin: 0; font: 800 18px/1.3 Overpass, "IBM Plex Sans JP", sans-serif; display: flex; gap: 8px; align-items: baseline; flex-wrap: wrap; }
+.card h3 .vid { color: var(--muted); font-size: 14px; }
+.card p { margin: 0; color: var(--muted); }
+.score { font-size: 13px; color: var(--ink); background: var(--chip); border-radius: 8px; padding: 4px 8px; align-self: flex-start; }
+.card .btns { margin-top: auto; padding-top: 4px; }
+.card.base { border-style: dashed; }
+.test { background: var(--surface); border: 1px solid var(--rule); border-radius: 16px; padding: 18px 20px; }
+.test ol { margin: 8px 0 0; padding-left: 1.4em; }
+.test li { margin: 4px 0; }
+footer { color: var(--muted); font-size: 13px; padding-block: 24px 40px; border-top: 1px solid var(--rule); }
+@media (max-width: 760px) { .pick { grid-template-columns: 1fr; } header.band { padding-block: 24px 28px; } .grid { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<header class="band">
+  <div class="wrap">
+    <div class="top">
+      <div class="brand"><div class="mark" aria-hidden="true">&gt;_</div><div><div class="eyebrow" data-t="eyebrow"></div><h1 data-t="title"></h1></div></div>
+      <div class="lang" role="group" aria-label="Language"><button type="button" data-lang="ja">日本語</button><button type="button" data-lang="en">EN</button></div>
+    </div>
+    <p class="lede" data-t="lede"></p>
+    <div class="facts"><span data-t="f1"></span><span data-t="f2"></span><span data-t="f3"></span></div>
+  </div>
+</header>
+<main class="wrap">
+  <h2 data-t="pick_h"></h2>
+  <p class="sub" data-t="pick_sub"></p>
+  <section class="pick" aria-labelledby="pick-name">
+    <a href="v7/"><img src="img/v7-desktop.jpg" width="1200" height="794" alt="" data-alt="v7"></a>
+    <div>
+      <span class="badge" data-t="rec"></span>
+      <h3 id="pick-name" data-t="v7_name"></h3>
+      <ul><li data-t="why1"></li><li data-t="why2"></li><li data-t="why3"></li><li data-t="why4"></li></ul>
+      <div class="btns"><a class="btn primary" href="v7/" data-t="open"></a><a class="btn" href="v5/" data-t="open_v5"></a></div>
+    </div>
+  </section>
+
+  <h2 data-t="all_h"></h2>
+  <p class="sub" data-t="all_sub"></p>
+  <div class="grid" id="grid"></div>
+
+  <h2 data-t="test_h"></h2>
+  <div class="test"><p class="sub" style="margin:0" data-t="test_sub"></p><ol><li data-t="q1"></li><li data-t="q2"></li><li data-t="q3"></li><li data-t="q4"></li><li data-t="q5"></li></ol></div>
+</main>
+<footer><div class="wrap" data-t="foot"></div></footer>
+<script>
+(function () {
+  var T = {
+    ja: {
+      eyebrow: "Rimo · Shell チーム", title: "Shell Sprint Board デザイン案",
+      lede: "Shell チームのスプリントボードを、チームを知らない人でも数秒で状況が分かるように作り直しました。7 つの案を見比べて、採用する 1 つを選んでください。",
+      f1: "7 案 + 現在のボード", f2: "すべて 日本語 / English・ライト / ダーク・スマホ対応", f3: "架空のサンプルデータ・日時は 2026/12/4（金）11:00 JST に固定",
+      pick_h: "おすすめ", pick_sub: "v5（路線図）を土台に、見やすさをさらに上げた版です。",
+      rec: "おすすめ", v7_name: "v7 路線図プラス",
+      why1: "スプリントを駅に見立てた路線図と「現在地」で、今どこにいるかが一目で分かる",
+      why2: "完了数「3/8・38%」を一番大きく表示し、ブロックで進み具合を絵で見せる",
+      why3: "「残り 2 営業日」で、今週あと何日あるかがすぐ分かる",
+      why4: "止まっている・危ない作業を 1 つのリストにまとめ、件数つきで表示",
+      open: "v7 を開く", open_v5: "元の v5 と比べる",
+      all_h: "すべての案", all_sub: "各ページの上のバーで、どの案にもすぐ移動できます。言語の切り替えはページ間で引き継がれます。",
+      test_h: "判断の基準", test_sub: "どの案も、ノートPC（1360×900）の最初の画面だけで、初めての人が次の 5 つに答えられることを目標にしています。",
+      q1: "これは何のページで、どのチームのものか", q2: "今はどのスプリントで、週のどこにいるか", q3: "今週の目標は何か", q4: "約束した作業のうち、どれだけ終わったか", q5: "止まっている・危ない作業は何か",
+      foot: "ページ内の人名・作業・リンクはすべて架空のサンプルです。実際のボードでは、チームのデータが表示されます。",
+      open_btn: "開く", en_btn: "English", dark_btn: "ダーク", score: "レビュー評価", base_note: "比較用（変更前）", alt: "の最初の画面"
+    },
+    en: {
+      eyebrow: "Rimo · Shell team", title: "Shell Sprint Board design options",
+      lede: "The Shell team's sprint board, redesigned so that anyone, even someone who has never seen the team, understands the status in a few seconds. Compare the seven options and pick one.",
+      f1: "7 options + the current board", f2: "All in Japanese / English, light / dark, phone-ready", f3: "Invented sample data · clock fixed to Fri 4 Dec 2026, 11:00 JST",
+      pick_h: "Recommended", pick_sub: "Built on v5 (Journey), with readability pushed further.",
+      rec: "Recommended", v7_name: "v7 Journey+",
+      why1: "A metro line of sprints with a “You are here” marker shows where the team is at a glance",
+      why2: "Done count “3/8 · 38%” is the biggest number, with blocks that picture the progress",
+      why3: "“2 workdays left” says how much of the week remains",
+      why4: "Everything stuck or at risk sits in one grouped list with a count",
+      open: "Open v7", open_v5: "Compare with the original v5",
+      all_h: "All options", all_sub: "The bar at the top of every page jumps to any other option. Your language choice carries across pages.",
+      test_h: "How they were judged", test_sub: "Every option aims to let a newcomer answer these five questions from the first laptop screen (1360×900), without scrolling:",
+      q1: "What is this page, and whose team is it?", q2: "Which sprint is it, and where are we in the week?", q3: "What is this week's goal?", q4: "How much of the promised work is done?", q5: "What is stuck or at risk?",
+      foot: "All names, tasks and links on these pages are invented samples. The real board shows the team's own data.",
+      open_btn: "Open", en_btn: "English", dark_btn: "Dark", score: "Review score", base_note: "For comparison (before)", alt: " first screen"
+    }
+  };
+  var V = [
+    { id: "v7", ja: "v7 路線図プラス", en: "v7 Journey+", score: "9 → 10", star: true,
+      dja: "v5 の改良版。大きな完了数と %、残り営業日、まとめた要注意リスト、2×2 の作業レーン。", den: "v5, refined: a big done count with %, workdays left, a grouped watch list, a 2×2 work grid." },
+    { id: "v5", ja: "v5 路線図", en: "v5 Journey", score: "8.5 → 9.5 → 10",
+      dja: "スプリントを駅に見立てた路線図。「現在地」マーカーで今の位置が分かる。", den: "Sprints as stations on a metro line, with a “You are here” marker." },
+    { id: "v1", ja: "v1 ひと目で", en: "v1 Glance", score: "5.5 → 9.5 → 10",
+      dja: "藍色の帯に、曜日の列・完了リング・要注意の行。今のボードに一番近い案。", den: "An indigo band with the week strip, a done ring and a watch row. Closest to today's board." },
+    { id: "v2", ja: "v2 スコアボード", en: "v2 Scoreboard", score: "7.5 → 10",
+      dja: "黒地に黄色のスコアボード。リングと数字のタイル、メンバーのアイコン。", den: "A black and signal-yellow scoreboard with a ring, number tiles and avatars." },
+    { id: "v3", ja: "v3 新聞", en: "v3 Weekly", score: "8 → 9.5 → 10",
+      dja: "「Shell Weekly」という新聞。今週の目標が見出し、作業が記事。", den: "“Shell Weekly”, a newspaper: the goal is the headline, the work is the articles." },
+    { id: "v4", ja: "v4 付箋の壁", en: "v4 Wall", score: "8.25 → 9.5 → 9.75 → 10",
+      dja: "紙の壁に付箋を貼ったような、チームの物理ボード風。", den: "A paper wall of sticky notes, like a physical team board." },
+    { id: "v6", ja: "v6 ヘルス", en: "v6 Health", score: "7.5 → 9.5 → 10",
+      dja: "落ち着いたステータスページ。信号の色で全体の状態を一言で示す。", den: "A calm status page with a traffic-light verdict." },
+    { id: "v0", ja: "現在のボード", en: "Current board", base: true,
+      dja: "今使っているボード。同じサンプルデータで表示。", den: "The board in use today, shown with the same sample data." }
+  ];
+  var mem = null;
+  function lang() { if (mem) return mem; try { return localStorage.getItem("shell-board-lang") === "en" ? "en" : "ja"; } catch (e) { return "ja"; } }
+  function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+  function link(cls, href, text) { var a = el("a", cls, text); a.href = href; return a; }
+  function render() {
+    var L = lang(), t = T[L];
+    document.documentElement.lang = L;
+    document.querySelectorAll("[data-t]").forEach(function (n) { n.textContent = t[n.getAttribute("data-t")] || ""; });
+    document.querySelectorAll("[data-lang]").forEach(function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-lang") === L)); });
+    document.querySelector("[data-alt]").alt = (L === "ja" ? "v7 路線図プラス" : "v7 Journey+") + t.alt;
+    var g = document.getElementById("grid"); g.textContent = "";
+    V.forEach(function (v) {
+      var c = el("article", "card" + (v.base ? " base" : ""));
+      var s = el("div", "shots");
+      var a1 = link("", v.id + "/"), i1 = el("img"); i1.src = "img/" + v.id + "-desktop.jpg"; i1.width = 1200; i1.height = 794; i1.loading = "lazy"; i1.alt = v[L] + t.alt; a1.appendChild(i1); s.appendChild(a1);
+      var i2 = el("img", "ph"); i2.src = "img/" + v.id + "-phone.jpg"; i2.width = 400; i2.height = 900; i2.loading = "lazy"; i2.alt = ""; s.appendChild(i2);
+      c.appendChild(s);
+      var b = el("div", "body");
+      var h = el("h3", "", v[L]); if (v.star) h.appendChild(el("span", "badge", t.rec)); if (v.base) h.appendChild(el("span", "vid", t.base_note));
+      b.appendChild(h); b.appendChild(el("p", "", L === "ja" ? v.dja : v.den));
+      if (v.score) b.appendChild(el("span", "score", t.score + " " + v.score + " / 10"));
+      var bt = el("div", "btns");
+      bt.appendChild(link("btn primary", v.id + "/", t.open_btn));
+      bt.appendChild(link("btn", v.id + "/?theme=dark", t.dark_btn));
+      b.appendChild(bt); c.appendChild(b); g.appendChild(c);
+    });
+  }
+  document.querySelectorAll("[data-lang]").forEach(function (b) {
+    b.addEventListener("click", function () { mem = b.getAttribute("data-lang"); try { localStorage.setItem("shell-board-lang", b.getAttribute("data-lang")); } catch (e) {} render(); });
+  });
+  render();
+})();
+</script>
+</body>
+</html>
